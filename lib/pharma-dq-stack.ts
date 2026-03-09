@@ -27,8 +27,8 @@ export class PharmaDqStack extends cdk.Stack {
       },
     });
 
-    // Grant Lambda read access to the S3 bucket
-    rawShipmentsBucket.grantRead(qualityChecker);
+    // Grant Lambda read and write access to the S3 bucket
+    rawShipmentsBucket.grantReadWrite(qualityChecker);
 
     // Trigger Lambda when a new file is uploaded
     rawShipmentsBucket.addEventNotification(
