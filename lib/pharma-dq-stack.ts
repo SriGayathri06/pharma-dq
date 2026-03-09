@@ -1,9 +1,9 @@
-import * as cdk from 'aws-cdk-lib/core';
-import { Construct } from 'constructs';
+import * as cdk from 'aws-cdk-lib';
 import * as s3 from 'aws-cdk-lib/aws-s3';
-import * as lambda from 'aws-cdk-lib/aws-lambda';
 import * as s3n from 'aws-cdk-lib/aws-s3-notifications';
-// import * as sqs from 'aws-cdk-lib/aws-sqs';
+import { NodejsFunction } from 'aws-cdk-lib/aws-lambda-nodejs';
+import { Runtime } from 'aws-cdk-lib/aws-lambda';
+import { Construct } from 'constructs';
 
 export class PharmaDqStack extends cdk.Stack {
   constructor(scope: Construct, id: string, props?: cdk.StackProps) {
@@ -16,18 +16,18 @@ export class PharmaDqStack extends cdk.Stack {
       autoDeleteObjects: true,
     });
 
-    // Lambda function for data quality checks
-    const qualityChecker = new lambda.Function(this, 'QualityChecker', {
-      runtime: lambda.Runtime.NODEJS_18_X,
-      handler: 'index.handler',
-      code: lambda.Code.fromAsset('lib/handlers/quality-check'),
+    // Lambda function using NodejsFunction — auto-compiles TypeScript
+    const qualityChecker = new NodejsFunction(this, 'QualityChecker', {
+      runtime: Runtime.NODEJS_18_X,
+      entry: 'lib/handlers/quality-check/index.ts',
+      handler: 'handler',
       timeout: cdk.Duration.minutes(5),
       environment: {
         BUCKET_NAME: rawShipmentsBucket.bucketName,
       },
     });
 
-    // Grant Lambda read and write access to the S3 bucket
+    // Grant Lambda read/write access to the S3 bucket
     rawShipmentsBucket.grantReadWrite(qualityChecker);
 
     // Trigger Lambda when a new file is uploaded
