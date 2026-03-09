@@ -1,0 +1,2 @@
+shipment_id,supplier_id,ndc_code,drug_name,lot_number,quantity,unit_price,manufacture_date,expiry_date,destination_dea,temperature_zone,ship_date
+SHP-20240301-0001,SUP-1001,00069-3150-83,Lipitor 20mg,LOT2024-A1,500,12.50,2024-01-15,2026-01-15,AB1234567,CRT,2024-03-01

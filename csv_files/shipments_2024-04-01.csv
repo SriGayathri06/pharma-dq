@@ -1,0 +1,4 @@
+shipment_id,supplier_id,ndc_code,drug_name,lot_number,quantity,unit_price,manufacture_date,expiry_date,destination_dea,temperature_zone,ship_date
+BAD-001,SUP-9999,XXXXX,,NOLOT,0,-5.00,2030-01-01,2020-01-01,123,WARM,2019-01-01
+,SUP-8888,123-456-789,Tylenol,LOT-WRONG,-100,0,invalid-date,invalid-date,,HOT,not-a-date
+SHP-WRONG,,,,,abc,xyz,,,ZZZZZZ,TEPID,
